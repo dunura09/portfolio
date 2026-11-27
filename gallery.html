@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Full Gallery — Dunura Hesara</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- ───────── NAVIGATION ───────── -->
+  <nav class="nav scrolled" id="nav">
+    <a href="index.html" class="nav__logo">DH</a>
+    <ul class="nav__links" id="navLinks">
+      <li class="nav__close-item">
+        <button class="nav__close" id="navClose" aria-label="Close menu">&times;</button>
+      </li>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+    <button class="nav__burger" id="burger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ───────── FULL GALLERY ───────── -->
+  <section class="work gallery-page" id="gallery">
+    <h1 class="section-title reveal">Full Gallery</h1>
+    <p class="gallery-page__sub reveal">Wildlife, landscapes, and urban heritage across Sri Lanka.</p>
+
+    <!-- Filter bar -->
+    <div class="work__filters reveal">
+      <button class="work__filter active" data-filter="all">All</button>
+      <button class="work__filter" data-filter="wildlife">Wildlife</button>
+      <button class="work__filter" data-filter="landscape">Landscape</button>
+      <button class="work__filter" data-filter="urban">Urban &amp; Heritage</button>
+    </div>
+
+    <div class="work__grid">
+      <!-- Project 1 -->
+      <article class="project-card reveal" data-category="urban">
+        <div class="project-card__img-wrap">
+          <img src="images/web/IMG_3968.JPG"
+               alt="Colombo railway station at sunset" loading="lazy" decoding="async" />
+          <div class="project-card__overlay">
+            <span class="project-card__view">View</span>
+          </div>
+        </div>
+        <div class="project-card__info">
+          <h3>Colombo Rail Sunset</h3>
+          <p>Urban &amp; Heritage</p>
+        </div>
+      </article>
+
+      <!-- Project 2 -->
+      <article class="project-card reveal" data-category="wildlife">
+        <div class="project-card__img-wrap">
+          <img src="images/web/DSC_0817.JPG"
+               alt="Bengal tiger portrait" loading="lazy" decoding="async" />
+          <div class="project-card__overlay">
+            <span class="project-card__view">View</span>
+          </div>
+        </div>
+        <div class="project-card__info">
+          <h3>Bengal Tiger</h3>
+          <p>Wildlife</p>
+        </div>
+      </article>
+
+      <!-- Project 3 -->
+      <article class="project-card reveal" data-category="wildlife">
+        <div class="project-card__img-wrap">
+          <img src="images/web/DSC_0378.JPG"
+               alt="Peacock with full plumage" loading="lazy" decoding="async" />
+          <div class="project-card__overlay">
+            <span class="project-card__view">View</span>
+          </div>
+        </div>
+        <div class="project-card__info">
+          <h3>Peacock Plumage</h3>
+          <p>Wildlife</p>
+        </div>
+      </article>
+
+      <!-- Project 4 -->
+      <article class="project-card reveal" data-category="wildlife">
+        <div class="project-card__img-wrap">
+          <img src="images/web/DSC_0695.JPG"
+               alt="Coral flamingo in profile" loading="lazy" decoding="async" />
+          <div class="project-card__overlay">
+            <span class="project-card__view">View</span>
+          </div>
+        </div>
+        <div class="project-card__info">
+          <h3>Flamingo Grace</h3>
+          <p>Wildlife</p>
+        </div>
+      </article>
+
+      <!-- Project 5 -->
+      <article class="project-card reveal" data-category="landscape">
+        <div class="project-card__img-wrap">
+          <img src="images/web/IMG_3462.JPG"
+               alt="Hulangala Mini World's End mountain peak" loading="lazy" decoding="async" />
+          <div class="project-card__overlay">
+            <span class="project-card__view">View</span>
+          </div>
+        </div>
+        <div class="project-card__info">
+          <h3>Hulangala Peak</h3>
+          <p>Landscape</p>
+        </div>
+      </article>
+
+      <!-- Project 6 -->
+      <article class="project-card reveal" data-category="landscape">
+        <div class="project-card__img-wrap">
+          <img src="images/web/IMG_1218.JPG"
+               alt="Green tea estates and forest canopy" loading="lazy" decoding="async" />
+          <div class="project-card__overlay">
+            <span class="project-card__view">View</span>
+          </div>
+        </div>
+        <div class="project-card__info">
+          <h3>Highland Tea Estates</h3>
+          <p>Landscape</p>
+        </div>
+      </article>
+
+      <!-- Project 7 -->
+      <article class="project-card reveal" data-category="wildlife">
+        <div class="project-card__img-wrap">
+          <img src="images/web/DSC_0789.JPG"
+               alt="Resting lioness portrait" loading="lazy" decoding="async" />
+          <div class="project-card__overlay">
+            <span class="project-card__view">View</span>
+          </div>
+        </div>
+        <div class="project-card__info">
+          <h3>The Lioness</h3>
+          <p>Wildlife</p>
+        </div>
+      </article>
+
+      <!-- Project 8 -->
+      <article class="project-card reveal" data-category="urban">
+        <div class="project-card__img-wrap">
+          <img src="images/web/IMG_3598.JPG"
+               alt="Galle Fort Clock Tower against blue sky" loading="lazy" decoding="async" />
+          <div class="project-card__overlay">
+            <span class="project-card__view">View</span>
+          </div>
+        </div>
+        <div class="project-card__info">
+          <h3>Fort Clock Tower</h3>
+          <p>Urban &amp; Heritage</p>
+        </div>
+      </article>
+
+      <!-- Project 9 -->
+      <article class="project-card reveal" data-category="wildlife">
+        <div class="project-card__img-wrap">
+          <img src="images/web/DSC_0390.JPG"
+               alt="Sambar deer standing in water beside a crocodile" loading="lazy" decoding="async" />
+          <div class="project-card__overlay">
+            <span class="project-card__view">View</span>
+          </div>
+        </div>
+        <div class="project-card__info">
+          <h3>Sambar Deer</h3>
+          <p>Wildlife</p>
+        </div>
+      </article>
+
+      <!-- Project 10 -->
+      <article class="project-card reveal" data-category="wildlife">
+        <div class="project-card__img-wrap">
+          <img src="images/web/DSC_0763.JPG"
+               alt="King vulture close-up portrait" loading="lazy" decoding="async" />
+          <div class="project-card__overlay">
+            <span class="project-card__view">View</span>
+          </div>
+        </div>
+        <div class="project-card__info">
+          <h3>King Vulture</h3>
+          <p>Wildlife</p>
+        </div>
+      </article>
+
+      <!-- Project 11 -->
+      <article class="project-card reveal" data-category="landscape">
+        <div class="project-card__img-wrap">
+          <img src="images/web/IMG_1118.JPG"
+               alt="Full moon framed by dark tree branches" loading="lazy" decoding="async" />
+          <div class="project-card__overlay">
+            <span class="project-card__view">View</span>
+          </div>
+        </div>
+        <div class="project-card__info">
+          <h3>Moonlit Silhouette</h3>
+          <p>Landscape</p>
+        </div>
+      </article>
+
+      <!-- Project 12 -->
+      <article class="project-card reveal" data-category="urban">
+        <div class="project-card__img-wrap">
+          <img src="images/web/IMG_3835.JPG"
+               alt="Intricate golden Nallur temple tower against clouds" loading="lazy" decoding="async" />
+          <div class="project-card__overlay">
+            <span class="project-card__view">View</span>
+          </div>
+        </div>
+        <div class="project-card__info">
+          <h3>Temple Nallur</h3>
+          <p>Urban &amp; Heritage</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="work__more reveal">
+      <a href="index.html" class="hero__cta">&larr; Back to Portfolio</a>
+    </div>
+  </section>
+
+  <!-- ───────── FOOTER ───────── -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <p>&copy; 2026 Dunura Hesara. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ───────── LIGHTBOX ───────── -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox__close" aria-label="Close lightbox">&times;</button>
+    <img class="lightbox__img" src="" alt="" />
+    <p class="lightbox__copyright">&copy; 2026 Dunura Hesara. All rights reserved.</p>
+  </div>
+
+  <!-- ───────── CURSOR FOLLOWER ───────── -->
+  <div class="cursor" id="cursor"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
