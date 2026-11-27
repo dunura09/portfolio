@@ -350,6 +350,22 @@ section {
   margin: 0 auto;
   perspective: 1200px;
 }
+.work__grid--home {
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+}
+.work__more {
+  text-align: center;
+  margin-top: 3rem;
+}
+.gallery-page {
+  padding-top: 8rem;
+}
+.gallery-page__sub {
+  text-align: center;
+  color: var(--text-muted);
+  margin-bottom: 2.2rem;
+  font-size: 1rem;
+}
 
 .project-card {
   background: var(--bg-card);
