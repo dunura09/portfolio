@@ -36,7 +36,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
       }
     }, { passive: true });
-    const hoverEls = document.querySelectorAll('a, button, .project-card');
+    const hoverEls = document.querySelectorAll('a, button, .project-card, .blog-card');
     hoverEls.forEach(el => {
       el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
       el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
@@ -104,9 +104,9 @@ document.addEventListener('DOMContentLoaded', () => {
   );
   reveals.forEach(el => revealObserver.observe(el));
 
-  // ── Project Filter ──
+  // ── Project & Blog Filter ──
   const filterBtns = document.querySelectorAll('.work__filter');
-  const cards = document.querySelectorAll('.project-card');
+  const cards = document.querySelectorAll('.project-card, .blog-card');
 
   filterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
@@ -115,7 +115,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const filter = btn.dataset.filter;
       cards.forEach(card => {
-        const category = card.dataset.category;
+        const category = card.dataset.category || '';
         if (filter === 'all' || category.includes(filter)) {
           card.classList.remove('hidden');
           card.style.animation = 'fadeInUp 0.5s ease forwards';
@@ -128,100 +128,151 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // ── Lightbox ──
   const lightbox = document.getElementById('lightbox');
-  const lightboxImg = lightbox.querySelector('.lightbox__img');
-  const lightboxClose = lightbox.querySelector('.lightbox__close');
+  if (lightbox) {
+    const lightboxImg = lightbox.querySelector('.lightbox__img');
+    const lightboxClose = lightbox.querySelector('.lightbox__close');
 
-  document.querySelectorAll('.project-card__overlay').forEach(overlay => {
-    overlay.addEventListener('click', () => {
-      const card = overlay.closest('.project-card');
-      const img = overlay.parentElement.querySelector('img');
-      if (card) {
-        card.classList.add('flipping');
-      }
-      setTimeout(() => {
-        lightboxImg.src = img.src;
-        lightboxImg.alt = img.alt;
-        lightbox.classList.add('active');
-        document.body.style.overflow = 'hidden';
-      }, 260);
-      setTimeout(() => {
-        if (card) card.classList.remove('flipping');
-      }, 500);
-    });
-  });
-
-  function closeLightbox() {
-    lightbox.classList.remove('active');
-    document.body.style.overflow = '';
-  }
-  lightboxClose.addEventListener('click', closeLightbox);
-  lightbox.addEventListener('click', (e) => {
-    if (e.target === lightbox) closeLightbox();
-  });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeLightbox();
-  });
-
-  // ── Contact Form (AJAX → contact.php) ──
-  const form = document.getElementById('contactForm');
-  const formStatus = document.getElementById('formStatus');
-  const btn = form.querySelector('.contact__btn');
-  const originalBtnHTML = btn.innerHTML;
-
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-
-    // Disable button and show loading state
-    btn.disabled = true;
-    btn.innerHTML = '<span>Sending...</span>';
-    formStatus.textContent = '';
-    formStatus.className = 'form-status';
-
-    try {
-      const formData = new FormData(form);
-      const response = await fetch(form.action, {
-        method: 'POST',
-        body: formData,
-        headers: { 'Accept': 'application/json' },
-      });
-
-      const result = await response.json().catch(() => ({}));
-
-      if (response.ok) {
-        // Success
-        btn.innerHTML = '<span>Sent! ✓</span>';
-        btn.style.background = 'var(--accent)';
-        btn.style.color = 'var(--bg)';
-        formStatus.textContent = 'Thank you! Your message has been sent.';
-        formStatus.classList.add('form-status--success');
-        form.reset();
-
+    document.querySelectorAll('.project-card__overlay').forEach(overlay => {
+      overlay.addEventListener('click', () => {
+        const card = overlay.closest('.project-card');
+        const img = overlay.parentElement.querySelector('img');
+        if (card) {
+          card.classList.add('flipping');
+        }
         setTimeout(() => {
+          lightboxImg.src = img.src;
+          lightboxImg.alt = img.alt;
+          lightbox.classList.add('active');
+          document.body.style.overflow = 'hidden';
+        }, 260);
+        setTimeout(() => {
+          if (card) card.classList.remove('flipping');
+        }, 500);
+      });
+    });
+
+    function closeLightbox() {
+      lightbox.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+  }
+
+  // ── Blog Article Modal ──
+  const blogModal = document.getElementById('blogModal');
+  if (blogModal) {
+    const modalImg = blogModal.querySelector('.blog-modal__img');
+    const modalTag = blogModal.querySelector('.blog-modal__tag');
+    const modalDate = blogModal.querySelector('.blog-modal__date');
+    const modalTitle = blogModal.querySelector('.blog-modal__title');
+    const modalText = blogModal.querySelector('.blog-modal__text');
+    const modalClose = blogModal.querySelector('.blog-modal__close');
+
+    document.querySelectorAll('.blog-card').forEach(card => {
+      const openBtn = card.querySelector('.blog-card__read');
+      const trigger = openBtn || card;
+      trigger.addEventListener('click', () => {
+        const img = card.querySelector('img');
+        const tag = card.querySelector('.blog-card__tag');
+        const date = card.querySelector('.blog-card__date');
+        const title = card.querySelector('.blog-card__title');
+        const fullBody = card.querySelector('.blog-card__full');
+
+        if (img) {
+          modalImg.src = img.src;
+          modalImg.alt = img.alt;
+        }
+        modalTag.textContent = tag ? tag.textContent : '';
+        modalDate.textContent = date ? date.textContent : '';
+        modalTitle.textContent = title ? title.textContent : '';
+        modalText.innerHTML = fullBody ? fullBody.innerHTML : '';
+
+        blogModal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    function closeBlogModal() {
+      blogModal.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+    modalClose.addEventListener('click', closeBlogModal);
+    blogModal.addEventListener('click', (e) => {
+      if (e.target === blogModal) closeBlogModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && blogModal.classList.contains('active')) closeBlogModal();
+    });
+  }
+
+  // ── Contact Form (AJAX → Formspree) ──
+  const form = document.getElementById('contactForm');
+  if (form) {
+    const formStatus = document.getElementById('formStatus');
+    const btn = form.querySelector('.contact__btn');
+    const originalBtnHTML = btn.innerHTML;
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      // Disable button and show loading state
+      btn.disabled = true;
+      btn.innerHTML = '<span>Sending...</span>';
+      formStatus.textContent = '';
+      formStatus.className = 'form-status';
+
+      try {
+        const formData = new FormData(form);
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: formData,
+          headers: { 'Accept': 'application/json' },
+        });
+
+        const result = await response.json().catch(() => ({}));
+
+        if (response.ok) {
+          // Success
+          btn.innerHTML = '<span>Sent! ✓</span>';
+          btn.style.background = 'var(--accent)';
+          btn.style.color = 'var(--bg)';
+          formStatus.textContent = 'Thank you! Your message has been sent.';
+          formStatus.classList.add('form-status--success');
+          form.reset();
+
+          setTimeout(() => {
+            btn.innerHTML = originalBtnHTML;
+            btn.style.background = '';
+            btn.style.color = '';
+            btn.disabled = false;
+            formStatus.textContent = '';
+            formStatus.className = 'form-status';
+          }, 4000);
+        } else {
+          // Formspree validation or server error
+          const errorMsg = result.errors
+            ? result.errors.map(err => err.message).join(' ')
+            : (result.error || 'Something went wrong. Please try again.');
+          formStatus.textContent = errorMsg;
+          formStatus.classList.add('form-status--error');
           btn.innerHTML = originalBtnHTML;
-          btn.style.background = '';
-          btn.style.color = '';
           btn.disabled = false;
-          formStatus.textContent = '';
-          formStatus.className = 'form-status';
-        }, 4000);
-      } else {
-        // Formspree validation or server error
-        const errorMsg = result.errors
-          ? result.errors.map(err => err.message).join(' ')
-          : (result.error || 'Something went wrong. Please try again.');
-        formStatus.textContent = errorMsg;
+        }
+      } catch (err) {
+        // Network error
+        formStatus.textContent = 'Could not connect. Please try again later.';
         formStatus.classList.add('form-status--error');
         btn.innerHTML = originalBtnHTML;
         btn.disabled = false;
       }
-    } catch (err) {
-      // Network error
-      formStatus.textContent = 'Could not connect. Please try again later.';
-      formStatus.classList.add('form-status--error');
-      btn.innerHTML = originalBtnHTML;
-      btn.disabled = false;
-    }
-  });
+    });
+  }
 
   // ── Fade-in-up keyframe (injected for filter animation) ──
   const style = document.createElement('style');
