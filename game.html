@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lens Game — Dunura Hesara | Wildlife Photography Challenge</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Test your photography reflexes in Focus &amp; Snap — a 30-second wildlife viewfinder mini-game featuring real photos from Sri Lanka by Dunura Hesara." />
+  <meta name="keywords" content="Dunura Hesara, photography game, wildlife photography challenge, Sri Lanka, viewfinder game" />
+  <meta name="author" content="Dunura Hesara" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://dunura09.github.io/portfolio/game.html" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Focus &amp; Snap — Dunura Hesara Photography Game" />
+  <meta property="og:description" content="Lock focus and capture wildlife before the moment disappears. A 30-second photography challenge." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://dunura09.github.io/portfolio/game.html" />
+  <meta property="og:image" content="https://dunura09.github.io/portfolio/images/web/DSC_0817.JPG" />
+  <meta property="og:site_name" content="Dunura Hesara Photography" />
+
+  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- ───────── NAVIGATION ───────── -->
+  <nav class="nav scrolled" id="nav">
+    <a href="index.html" class="nav__logo">DH</a>
+    <ul class="nav__links" id="navLinks">
+      <li class="nav__close-item">
+        <button class="nav__close" id="navClose" aria-label="Close menu">&times;</button>
+      </li>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="game.html">Play</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+    <button class="nav__burger" id="burger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ───────── GAME SECTION ───────── -->
+  <section class="game-page" id="game">
+    <h1 class="section-title reveal">Photo Arcade</h1>
+    <p class="gallery-page__sub reveal">Two quick photography mini-games featuring real shots from across Sri Lanka.</p>
+
+    <!-- Game Switcher -->
+    <div class="work__filters reveal" id="gameTabs">
+      <button class="work__filter active" data-game="focus" type="button">Focus &amp; Snap</button>
+      <button class="work__filter" data-game="memory" type="button">Contact Sheet Match</button>
+    </div>
+
+    <!-- GAME 1: Focus & Snap -->
+    <div class="game-shell reveal" id="focusGamePanel">
+      <!-- Top Camera HUD -->
+      <div class="game-hud">
+        <div class="game-hud__item">
+          <span class="game-hud__label">Score</span>
+          <span class="game-hud__val" id="gameScore">0</span>
+        </div>
+        <div class="game-hud__item">
+          <span class="game-hud__label">Time</span>
+          <span class="game-hud__val game-hud__val--accent" id="gameTime">30s</span>
+        </div>
+        <div class="game-hud__item">
+          <span class="game-hud__label">Streak</span>
+          <span class="game-hud__val" id="gameStreak">0x</span>
+        </div>
+        <div class="game-hud__item">
+          <span class="game-hud__label">Best</span>
+          <span class="game-hud__val" id="gameBest">0</span>
+        </div>
+        <button class="game-sound-btn" id="gameSoundBtn" type="button" aria-label="Toggle shutter sound">
+          Sound: ON
+        </button>
+      </div>
+
+      <!-- Camera Viewfinder -->
+      <div class="viewfinder" id="viewfinder">
+        <!-- Rule of thirds grid -->
+        <div class="viewfinder__grid" aria-hidden="true"></div>
+        <!-- Corner brackets -->
+        <span class="vf-corner vf-corner--tl" aria-hidden="true"></span>
+        <span class="vf-corner vf-corner--tr" aria-hidden="true"></span>
+        <span class="vf-corner vf-corner--bl" aria-hidden="true"></span>
+        <span class="vf-corner vf-corner--br" aria-hidden="true"></span>
+
+        <!-- Camera metadata bar -->
+        <div class="viewfinder__meta" aria-hidden="true">
+          <span>AF-C</span>
+          <span>1/1000s</span>
+          <span>f/2.8</span>
+          <span>ISO 400</span>
+          <span class="vf-rec">&#9679; LIVE</span>
+        </div>
+
+        <!-- Shutter flash -->
+        <div class="viewfinder__flash" id="vfFlash"></div>
+
+        <!-- Dynamic targets container -->
+        <div class="viewfinder__stage" id="vfStage"></div>
+
+        <!-- Start Screen Overlay -->
+        <div class="vf-overlay active" id="vfStartOverlay">
+          <p class="vf-overlay__eyebrow">30-Second Wildlife Challenge</p>
+          <h2 class="vf-overlay__title">Ready Behind the Lens?</h2>
+          <p class="vf-overlay__desc">
+            Tap or click wildlife subjects when the <strong>gold focus ring</strong> locks onto the frame for maximum points. Rare sightings award bonus points!
+          </p>
+          <button class="hero__cta vf-start-btn" id="startGameBtn" type="button">Start Shooting</button>
+        </div>
+
+        <!-- End Screen / Contact Sheet Overlay -->
+        <div class="vf-overlay" id="vfEndOverlay">
+          <p class="vf-overlay__eyebrow" id="endRank">Field Photographer</p>
+          <h2 class="vf-overlay__title">Roll Complete: <span id="endScore">0</span> pts</h2>
+          <p class="vf-overlay__stats" id="endStats"></p>
+          <div class="contact-sheet" id="contactSheet"></div>
+          <div class="vf-end-actions">
+            <button class="hero__cta" id="playAgainBtn" type="button">Shoot Another Roll</button>
+            <a href="gallery.html" class="hero__cta vf-secondary-btn">View Real Gallery &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GAME 2: Contact Sheet Match -->
+    <div class="game-shell hidden" id="memoryGamePanel">
+      <div class="game-hud">
+        <div class="game-hud__item">
+          <span class="game-hud__label">Pairs</span>
+          <span class="game-hud__val game-hud__val--accent" id="memPairs">0 / 8</span>
+        </div>
+        <div class="game-hud__item">
+          <span class="game-hud__label">Moves</span>
+          <span class="game-hud__val" id="memMoves">0</span>
+        </div>
+        <div class="game-hud__item">
+          <span class="game-hud__label">Time</span>
+          <span class="game-hud__val" id="memTime">0s</span>
+        </div>
+        <div class="game-hud__item">
+          <span class="game-hud__label">Best Moves</span>
+          <span class="game-hud__val" id="memBest">--</span>
+        </div>
+        <button class="game-sound-btn" id="memResetBtn" type="button">Restart</button>
+      </div>
+
+      <div class="memory-board-wrap">
+        <div class="memory-grid" id="memoryGrid"></div>
+
+        <div class="vf-overlay" id="memWinOverlay">
+          <p class="vf-overlay__eyebrow">Contact Sheet Complete</p>
+          <h2 class="vf-overlay__title">All 8 Frames Matched!</h2>
+          <p class="vf-overlay__stats" id="memWinStats"></p>
+          <div class="vf-end-actions">
+            <button class="hero__cta" id="memPlayAgainBtn" type="button">Shuffle Again</button>
+            <a href="gallery.html" class="hero__cta vf-secondary-btn">View Real Gallery &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── FOOTER ───────── -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <p>&copy; 2026 Dunura Hesara. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ───────── CURSOR FOLLOWER ───────── -->
+  <div class="cursor" id="cursor"></div>
+
+  <script src="script.js?v=5"></script>
+  <script src="game.js?v=5"></script>
+</body>
+</html>
